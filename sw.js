@@ -1,0 +1,7 @@
+const C='closet-v1',FILES=["./", "config.js", "v2.js", "i1.webp", "i2.webp", "i7.webp", "i29.webp", "i33.webp", "i13.webp", "v2.css", "vision.js", "app.js", "i8.webp", "style.css", "i32.webp", "CormorantGaramond_400Regular_Italic.ttf", "i12.webp", "premium.css", "i3.webp", "DMSans_700Bold.ttf", "index.html", "i23.webp", "i16.webp", "i14.webp", "today.js", "i22.webp", "i28.webp", "i18.webp", "pro.js", "i30.webp", "i21.webp", "i35.webp", "i4.webp", "i6.webp", "i20.webp", "square.js", "i17.webp", "i24.webp", "CormorantGaramond_400Regular.ttf", "DMSans_400Regular.ttf", "admin.js", "i34.webp", "icon-192.png", "i19.webp", "i31.webp", "apple-touch-icon.png", "i9.webp", "i15.webp", "drive.js", "dial.webp", "diary.js", "i5.webp", "i11.webp", "i26.webp", "i0.webp", "i10.webp", "manifest.webmanifest", "i25.webp", "ai.js", "i27.webp", "icon-512.png"]
+addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>skipWaiting())))
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('closet-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())))
+// network first, so GitHub updates show up; cache is the offline fallback
+addEventListener('fetch',e=>{const r=e.request
+ if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return
+ e.respondWith(fetch(r,{cache:'no-cache'}).then(x=>{if(x.ok){const y=x.clone();caches.open(C).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true})))})
